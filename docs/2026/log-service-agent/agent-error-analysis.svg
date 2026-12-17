@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="410" viewBox="0 0 1080 410" role="img" aria-labelledby="title desc">
+  <title id="title">日志错误分析结果示意图</title>
+  <desc id="desc">示意用户请求最近一小时 ERROR 日志的分钟趋势和 Top 10 日志，左侧为趋势图，右侧为日志列表；不含真实数据。</desc>
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      .label { font-size: 17px; font-weight: 600; }
+      .small { font-size: 14px; fill: #56657a; }
+    </style>
+  </defs>
+  <rect width="1080" height="410" rx="20" fill="#f4f7fb"/>
+  <text x="36" y="42" font-size="22" font-weight="700">请求：最近 1 小时 ERROR 数量，按分钟看趋势，并返回 Top 10 日志</text>
+  <text x="36" y="68" class="small">以下是结果形态示意，不含真实日志或统计值</text>
+
+  <rect x="36" y="92" width="610" height="278" rx="14" fill="#fff" stroke="#d7deea" stroke-width="2"/>
+  <text x="60" y="126" class="label">ERROR 数量趋势 · 分钟粒度</text>
+  <path d="M86 322H612M86 160V322" stroke="#aab5c5" stroke-width="1.5"/>
+  <path d="M100 286L158 272L216 282L274 230L332 248L390 199L448 218L506 177L564 190L610 153" fill="none" stroke="#526fd0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#526fd0">
+    <circle cx="100" cy="286" r="5"/><circle cx="158" cy="272" r="5"/><circle cx="216" cy="282" r="5"/>
+    <circle cx="274" cy="230" r="5"/><circle cx="332" cy="248" r="5"/><circle cx="390" cy="199" r="5"/>
+    <circle cx="448" cy="218" r="5"/><circle cx="506" cy="177" r="5"/><circle cx="564" cy="190" r="5"/>
+    <circle cx="610" cy="153" r="5"/>
+  </g>
+  <text x="90" y="346" class="small">1 小时前</text>
+  <text x="560" y="346" class="small">现在</text>
+
+  <rect x="670" y="92" width="374" height="278" rx="14" fill="#fff" stroke="#d7deea" stroke-width="2"/>
+  <text x="694" y="126" class="label">Top 10 日志</text>
+  <rect x="694" y="144" width="326" height="34" rx="6" fill="#eef2f8"/>
+  <text x="708" y="166" class="small" font-weight="600">时间</text>
+  <text x="800" y="166" class="small" font-weight="600">级别</text>
+  <text x="864" y="166" class="small" font-weight="600">日志内容</text>
+  <g class="small">
+    <text x="708" y="202">时间戳</text><text x="800" y="202">ERROR</text><text x="864" y="202">日志记录…</text>
+    <text x="708" y="234">时间戳</text><text x="800" y="234">ERROR</text><text x="864" y="234">日志记录…</text>
+    <text x="708" y="266">时间戳</text><text x="800" y="266">ERROR</text><text x="864" y="266">日志记录…</text>
+    <text x="708" y="298">时间戳</text><text x="800" y="298">ERROR</text><text x="864" y="298">日志记录…</text>
+  </g>
+  <path d="M694 314H1020" stroke="#e4e9f1"/>
+  <text x="694" y="345" class="small">展示形式示意；字段和排序规则以实际产品为准</text>
+</svg>

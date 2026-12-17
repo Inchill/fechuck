@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="420" viewBox="0 0 1080 420" role="img" aria-labelledby="title desc">
+  <title id="title">Agent 服务预处理页面上下文</title>
+  <desc id="desc">独立页面将资源选择拼入 text；嵌入页面将日志集、时间范围、已填写语句和日志字段放入 context。Agent 服务预处理 context，必要时查询其他服务，再将明确后的上下文与 text 一起交给 LLM。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#65758b"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      .label { font-size: 17px; font-weight: 600; }
+      .small { font-size: 14px; fill: #56657a; }
+    </style>
+  </defs>
+  <rect width="1080" height="420" rx="20" fill="#f4f7fb"/>
+  <text x="36" y="44" font-size="22" font-weight="700">页面状态先经过 Agent 服务解析，再进入模型上下文</text>
+
+  <rect x="36" y="88" width="278" height="122" rx="14" fill="#fff" stroke="#9bb7ed" stroke-width="2"/>
+  <text x="58" y="120" class="label">独立 Agent 页面</text>
+  <text x="58" y="151" class="small">用户选择文件 / 日志集</text>
+  <text x="58" y="179" class="small">选择信息与问题拼成 text</text>
+
+  <rect x="36" y="232" width="278" height="142" rx="14" fill="#fff" stroke="#9bb7ed" stroke-width="2"/>
+  <text x="58" y="264" class="label">日志查询页嵌入面板</text>
+  <text x="58" y="295" class="small">用户问题 → text</text>
+  <text x="58" y="323" class="small">页面环境 → context</text>
+  <text x="58" y="351" class="small">日志集 · 时间范围 · 语句 · 字段</text>
+
+  <path d="M332 149H365M332 302H350V236H365" fill="none" stroke="#65758b" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="382" y="88" width="408" height="286" rx="16" fill="#fff" stroke="#d9b977" stroke-width="2"/>
+  <text x="586" y="121" text-anchor="middle" class="label">Agent 服务</text>
+  <rect x="408" y="143" width="356" height="58" rx="10" fill="#fff8e9" stroke="#ead6a7"/>
+  <text x="586" y="168" text-anchor="middle" class="label">预处理 context</text>
+  <text x="586" y="190" text-anchor="middle" class="small">必要时调用其他服务查询 / 解析</text>
+  <path d="M586 207V231" stroke="#65758b" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="408" y="241" width="356" height="72" rx="10" fill="#e8efff" stroke="#9bb7ed"/>
+  <text x="586" y="270" text-anchor="middle" class="label">组织完整输入</text>
+  <text x="586" y="294" text-anchor="middle" class="small">用户 text + 已明确的上下文</text>
+
+  <path d="M808 256H850" stroke="#65758b" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="868" y="154" width="176" height="128" rx="16" fill="#e6f7ef" stroke="#9bd7c1" stroke-width="2"/>
+  <text x="956" y="203" text-anchor="middle" class="label">LLM</text>
+  <text x="956" y="232" text-anchor="middle" class="small">处理明确后的上下文</text>
+  <text x="540" y="400" text-anchor="middle" class="small">context 不是直接拼进用户消息；服务端先解析，再与 text 汇合</text>
+</svg>
