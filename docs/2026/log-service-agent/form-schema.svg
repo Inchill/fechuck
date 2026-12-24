@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="540" viewBox="0 0 760 540" role="img" aria-labelledby="title desc">
+  <title id="title">表单 schema 渲染成输入框上方弹出的表单，再作为下一轮对话发回</title>
+  <desc id="desc">第 1 轮，用户要给 app-log 创建传输任务，信息不全，Agent 在围栏里输出表单 schema，前端解析后，在对话输入框上方弹出表单。用户提交后，表单数据作为同一会话里的第 2 轮用户消息发给 Agent，继续创建任务。schema 和字段均为示例。</desc>
+  <defs>
+    <marker id="a" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M0 1L11 6L0 11Z" fill="#8492a6"/></marker>
+    <marker id="ao" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M0 1L11 6L0 11Z" fill="#c85a1d"/></marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+      text:not([fill]) { fill: #172033; }
+      .mono, .mono text { font-family: ui-monospace, SFMono-Regular, Menlo, "PingFang SC", "Noto Sans CJK SC", monospace; }
+      .head { font-size: 14px; font-weight: 700; }
+      .sub { font-size: 13px; }
+      .sub:not([fill]) { fill: #5c6b80; }
+    </style>
+  </defs>
+  <rect width="760" height="540" fill="#f6f8fb"/>
+  <text x="24" y="37" font-size="18" font-weight="700">缺的信息，用一张临时表单补齐</text>
+  <text x="736" y="37" text-anchor="end" class="sub">schema 和字段均为示例</text>
+
+  <!-- 第 1 轮 -->
+  <text x="24" y="74" class="head" fill="#5c6b80">第 1 轮</text>
+
+  <text x="24" y="120" class="head" fill="#5a3fc4">Agent 输出的 schema</text>
+  <rect x="24" y="132" width="308" height="216" rx="10" fill="#1e2636"/>
+  <g class="mono" font-size="12.500">
+    <text x="40" y="156" fill="#b7a6f5">```form</text>
+    <text x="40" y="176" fill="#dfe6f0">{ "title": <tspan fill="#ffb38a">"创建传输任务"</tspan>,</text>
+    <text x="55" y="196" fill="#dfe6f0">"fields": [</text>
+    <text x="70" y="222" fill="#dfe6f0">{ "label": <tspan fill="#ffb38a">"任务名称"</tspan> … },</text>
+    <text x="70" y="258" fill="#dfe6f0">{ "label": <tspan fill="#ffb38a">"目标类型"</tspan> … },</text>
+    <text x="70" y="294" fill="#dfe6f0">{ "label": <tspan fill="#ffb38a">"目标位置"</tspan> … }</text>
+    <text x="55" y="318" fill="#dfe6f0">] }</text>
+    <text x="40" y="337" fill="#b7a6f5">```</text>
+  </g>
+
+  <!-- 对话界面 -->
+  <text x="412" y="74" class="head" fill="#1f6fb2">用户看到的对话界面</text>
+  <rect x="412" y="84" width="308" height="336" rx="12" fill="#fff" stroke="#d5dde8" stroke-width="1.5"/>
+  <rect x="506" y="94" width="202" height="30" rx="10" fill="#fdefe4"/>
+  <text x="607" y="114" text-anchor="middle" font-size="13" fill="#8a3c12">给 app-log 创建一个传输任务</text>
+  <text x="426" y="148" font-size="13">还缺 3 项信息，请补充。</text>
+
+  <!-- 弹出的表单 -->
+  <rect x="424" y="168" width="284" height="192" rx="10" fill="#1e2636" opacity="0.08"/>
+  <rect x="424" y="164" width="284" height="192" rx="10" fill="#fff" stroke="#1f6fb2" stroke-width="1.5"/>
+  <text x="438" y="190" font-size="14.500" font-weight="700">创建传输任务</text>
+  <text x="438" y="222" class="sub">任务名称</text>
+  <text x="438" y="258" class="sub">目标类型</text>
+  <text x="438" y="294" class="sub">目标位置</text>
+  <g fill="#f8fafc" stroke="#cfd8e3">
+    <rect x="502" y="203" width="194" height="29" rx="6"/><rect x="502" y="239" width="194" height="29" rx="6"/><rect x="502" y="275" width="194" height="29" rx="6"/>
+  </g>
+  <text x="514" y="222" font-size="13">app-log-archive</text>
+  <text x="514" y="258" font-size="13">对象存储</text>
+  <path d="M676 251L681 256L686 251" fill="none" stroke="#5c6b80" stroke-width="1.500"/>
+  <text x="514" y="294" font-size="13">logs/app/</text>
+  <rect x="628" y="316" width="68" height="28" rx="7" fill="#c85a1d"/>
+  <text x="662" y="335" text-anchor="middle" font-size="13.500" font-weight="700" fill="#fff">提交</text>
+
+  <!-- 输入框 -->
+  <rect x="424" y="370" width="284" height="38" rx="10" fill="#f8fafc" stroke="#cfd8e3" stroke-width="1.5"/>
+  <text x="438" y="394" class="sub">输入框</text>
+
+  <!-- 解析：字段一一对应 -->
+  <g fill="none" stroke="#8492a6" stroke-width="2" marker-end="url(#a)">
+    <path d="M336 218H420"/><path d="M336 254H420"/><path d="M336 290H420"/>
+  </g>
+  <text x="372" y="178" text-anchor="middle" class="sub">前端</text>
+  <text x="372" y="196" text-anchor="middle" class="sub">解析渲染</text>
+
+  <!-- 第 2 轮 -->
+  <path d="M24 442H726" stroke="#cfd8e3" stroke-dasharray="4 4"/>
+  <text x="24" y="468" class="head" fill="#5c6b80">第 2 轮</text>
+  <text x="80" y="468" class="sub">同一会话</text>
+  <path d="M698 330H730a8 8 0 0 1 8 8V484a8 8 0 0 1-8 8H716" fill="none" stroke="#c85a1d" stroke-width="2.500" marker-end="url(#ao)"/>
+  <rect x="412" y="464" width="300" height="56" rx="12" fill="#fdefe4"/>
+  <text x="562" y="488" text-anchor="middle" font-size="14" font-weight="700" fill="#8a3c12">表单数据，作为新一轮用户消息</text>
+  <text x="562" y="508" text-anchor="middle" class="sub" fill="#8a3c12">任务名称 · 目标类型 · 目标位置</text>
+  <path d="M408 492H340" stroke="#8492a6" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="150" y="464" width="182" height="56" rx="12" fill="#6b4fd8"/>
+  <text x="241" y="497" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Agent 接着创建任务</text>
+</svg>
