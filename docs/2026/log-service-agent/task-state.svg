@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="392" viewBox="0 0 760 392" role="img" aria-labelledby="title desc">
+  <title id="title">页面切换时，任务和状态都不中断</title>
+  <desc id="desc">时间从左到右。用户从日志查询页切到控制台其他页面，再切回来；云端沙箱里的任务一直在执行，全局 Provider 一直保存任务状态，所以切回来时执行过程仍然可见。</desc>
+  <defs>
+    <marker id="a" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M0 1L11 6L0 11Z" fill="#8492a6"/></marker>
+    <marker id="ab" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M0 1L11 6L0 11Z" fill="#1f6fb2"/></marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+      text:not([fill]) { fill: #172033; }
+      .head { font-size: 14px; font-weight: 700; }
+      .sub { font-size: 13px; }
+      .sub:not([fill]) { fill: #5c6b80; }
+    </style>
+  </defs>
+  <rect width="760" height="392" fill="#f6f8fb"/>
+  <text x="24" y="37" font-size="18" font-weight="700">页面切走了，任务还在跑，状态也还在</text>
+
+  <!-- 泳道标签 -->
+  <text x="24" y="96" class="head">当前页面</text>
+  <text x="24" y="116" class="sub">随路由切换</text>
+  <text x="24" y="204" class="head">全局 Provider</text>
+  <text x="24" y="224" class="sub">保存任务状态</text>
+  <text x="24" y="312" class="head">云端沙箱</text>
+  <text x="24" y="332" class="sub">执行分析</text>
+
+  <!-- 页面 -->
+  <rect x="140" y="72" width="180" height="60" rx="10" fill="#e8f1fa" stroke="#1f6fb2" stroke-width="1.5"/>
+  <text x="230" y="98" text-anchor="middle" class="head">日志查询页</text>
+  <text x="230" y="119" text-anchor="middle" class="sub">显示执行过程</text>
+  <rect x="340" y="72" width="180" height="60" rx="10" fill="#fff" stroke="#aab5c5" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="430" y="98" text-anchor="middle" class="head" fill="#5c6b80">控制台其他页面</text>
+  <text x="430" y="119" text-anchor="middle" class="sub">用户去忙别的</text>
+  <rect x="540" y="72" width="196" height="60" rx="10" fill="#e8f1fa" stroke="#1f6fb2" stroke-width="1.5"/>
+  <text x="638" y="98" text-anchor="middle" class="head">切回日志查询页</text>
+  <text x="638" y="119" text-anchor="middle" class="sub">过程仍然可见</text>
+
+  <!-- Provider -->
+  <rect x="140" y="184" width="596" height="48" rx="10" fill="#1f6fb2"/>
+  <text x="438" y="213" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">挂在页面之外，切换页面时不卸载</text>
+
+  <!-- 沙箱 -->
+  <rect x="140" y="292" width="596" height="48" rx="10" fill="#6b4fd8"/>
+  <text x="438" y="321" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">任务一直在执行</text>
+
+  <g stroke="#1f6fb2" stroke-width="2.500" marker-end="url(#ab)"><path d="M230 182V136"/><path d="M638 182V136"/></g>
+  <g stroke="#8492a6" stroke-width="2" marker-end="url(#a)"><path d="M230 290V236"/><path d="M430 290V236"/><path d="M638 290V236"/></g>
+  <text x="242" y="164" class="sub">读取状态</text>
+  <text x="442" y="268" class="sub">进度照常更新</text>
+
+  <!-- 时间 -->
+  <path d="M140 364H730" stroke="#8492a6" stroke-width="1.500" marker-end="url(#a)"/>
+  <text x="24" y="369" class="sub">时间</text>
+</svg>

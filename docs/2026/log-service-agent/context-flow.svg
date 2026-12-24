@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="520" viewBox="0 0 760 520" role="img" aria-labelledby="title desc">
+  <title id="title">两种入口的请求如何到达模型</title>
+  <desc id="desc">独立页面只提交 text，用户选择的日志集拼在问题前面。日志查询页里的面板同时提交 text 和 context，context 带有当前日志集、查询时间范围、已填写的语句和日志字段。Agent 服务保留 text，先预处理 context，必要时调用其他服务，再把两者组织成模型输入交给 LLM。</desc>
+  <defs>
+    <marker id="a" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto-start-reverse"><path d="M0 1L11 6L0 11Z" fill="#8492a6"/></marker>
+    <marker id="ab" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M0 1L11 6L0 11Z" fill="#1f6fb2"/></marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+      text:not([fill]) { fill: #172033; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, "PingFang SC", "Noto Sans CJK SC", monospace; font-size: 13px; }
+      .head { font-size: 15px; font-weight: 700; }
+      .sub { font-size: 13px; }
+      .sub:not([fill]) { fill: #5c6b80; }
+      .flow { stroke: #8492a6; stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+  <rect width="760" height="520" fill="#f6f8fb"/>
+  <text x="24" y="37" font-size="18" font-weight="700">页面环境走 context，先解析清楚，再交给模型</text>
+
+  <!-- 独立页面 -->
+  <rect x="24" y="60" width="290" height="150" rx="12" fill="#fff" stroke="#d5dde8" stroke-width="1.5"/>
+  <text x="40" y="86" class="head">独立页面</text>
+  <text x="298" y="86" text-anchor="end" class="sub" fill="#b4501a">用户自己选资源</text>
+  <rect x="38" y="100" width="262" height="96" rx="8" fill="#1e2636"/>
+  <text x="52" y="123" class="mono" fill="#8fc4f2">text</text>
+  <text x="66" y="145" class="mono" fill="#ffb38a">[日志集 app-log]</text>
+  <text x="66" y="166" class="mono" fill="#dfe6f0">分析最近 1 小时的 ERROR</text>
+  <text x="52" y="186" font-size="12" fill="#8492a6">没有 context</text>
+
+  <!-- 嵌入面板 -->
+  <rect x="24" y="230" width="290" height="210" rx="12" fill="#fff" stroke="#d5dde8" stroke-width="1.5"/>
+  <text x="40" y="256" class="head">日志查询页里的面板</text>
+  <text x="298" y="256" text-anchor="end" class="sub" fill="#1f6fb2">页面自动带上</text>
+  <rect x="38" y="270" width="262" height="156" rx="8" fill="#1e2636"/>
+  <text x="52" y="294" class="mono" fill="#8fc4f2">text</text>
+  <text x="66" y="315" class="mono" fill="#dfe6f0">分析最近 1 小时的 ERROR</text>
+  <text x="52" y="345" class="mono" fill="#8fc4f2">context</text>
+  <g fill="#2b4a6b">
+    <rect x="52" y="356" width="114" height="25" rx="5"/><rect x="173" y="356" width="114" height="25" rx="5"/>
+    <rect x="52" y="388" width="114" height="25" rx="5"/><rect x="173" y="388" width="114" height="25" rx="5"/>
+  </g>
+  <g font-size="13" text-anchor="middle">
+    <text x="109" y="373" fill="#dcecfb">当前日志集</text><text x="230" y="373" fill="#dcecfb">查询时间范围</text>
+    <text x="109" y="405" fill="#dcecfb">已填写的语句</text><text x="230" y="405" fill="#dcecfb">日志字段</text>
+  </g>
+
+  <!-- Agent 服务 -->
+  <rect x="366" y="60" width="242" height="380" rx="12" fill="#f0ecfd" stroke="#c9bdf3" stroke-width="1.5"/>
+  <text x="382" y="86" class="head" fill="#5a3fc4">Agent 服务</text>
+
+  <rect x="382" y="102" width="210" height="56" rx="10" fill="#fff" stroke="#d5dde8" stroke-width="1.5"/>
+  <text x="487" y="126" text-anchor="middle" font-size="14" font-weight="700">text</text>
+  <text x="487" y="146" text-anchor="middle" class="sub">保留用户的问题</text>
+
+  <rect x="382" y="210" width="210" height="64" rx="10" fill="#6b4fd8"/>
+  <text x="487" y="237" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">组织成模型输入</text>
+  <text x="487" y="258" text-anchor="middle" class="sub" fill="#e6dffc">text + 整理好的上下文</text>
+
+  <rect x="382" y="330" width="210" height="64" rx="10" fill="#fff" stroke="#1f6fb2" stroke-width="1.5"/>
+  <text x="487" y="357" text-anchor="middle" font-size="14" font-weight="700">预处理 context</text>
+  <text x="487" y="378" text-anchor="middle" class="sub">把页面环境查清楚</text>
+
+  <rect x="382" y="466" width="210" height="36" rx="10" fill="#fff" stroke="#aab5c5" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="487" y="489" text-anchor="middle" class="sub">其他服务（按需查询、解析）</text>
+
+  <!-- LLM -->
+  <rect x="654" y="210" width="82" height="64" rx="10" fill="#fff" stroke="#6b4fd8" stroke-width="2"/>
+  <text x="695" y="248" text-anchor="middle" font-size="16" font-weight="700" fill="#5a3fc4">LLM</text>
+
+  <!-- 连线 -->
+  <g class="flow" marker-end="url(#a)">
+    <path d="M316 120H378"/>
+    <path d="M316 310H340V142H378"/>
+    <path d="M487 160V206"/>
+    <path d="M594 242H650"/>
+  </g>
+  <g fill="none" stroke="#1f6fb2" stroke-width="2.5" marker-end="url(#ab)">
+    <path d="M316 368H378"/>
+    <path d="M487 328V278"/>
+  </g>
+  <path d="M487 398V462" class="flow" stroke-dasharray="5 4" marker-start="url(#a)" marker-end="url(#a)"/>
+</svg>

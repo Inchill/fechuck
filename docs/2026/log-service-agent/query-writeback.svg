@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" role="img" aria-labelledby="title desc">
+  <title id="title">点一次执行，语句写回当前查询页</title>
+  <desc id="desc">日志查询页右侧嵌着 Agent 面板。用户要求按服务统计 ERROR 数量，Agent 给出检索和分析语句；用户点击执行后，语句写进左侧语句框，页面自动运行查询并显示结果。语句和数据均为示例。</desc>
+  <defs>
+    <marker id="a" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M0 1L11 6L0 11Z" fill="#c85a1d"/></marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+      text:not([fill]) { fill: #172033; }
+      .mono, .mono text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .head { font-size: 14px; font-weight: 700; }
+      .sub { font-size: 13px; }
+      .sub:not([fill]) { fill: #5c6b80; }
+      .step { font-size: 12px; font-weight: 700; }
+    </style>
+  </defs>
+  <rect width="760" height="420" fill="#f6f8fb"/>
+  <text x="24" y="37" font-size="18" font-weight="700">点一次「执行」，语句就写回当前查询页</text>
+
+  <!-- 控制台窗口 -->
+  <rect x="24" y="56" width="712" height="300" rx="12" fill="#fff" stroke="#d5dde8" stroke-width="1.5"/>
+  <path d="M456 57H724a11 11 0 0 1 11 11V344a11 11 0 0 1-11 11H456Z" fill="#f7f5fe"/>
+  <path d="M456 57V355" stroke="#d5dde8" stroke-width="1.5"/>
+
+  <!-- 左：日志查询页 -->
+  <text x="40" y="84" font-size="15" font-weight="700" fill="#1f6fb2">日志查询</text>
+  <text x="424" y="84" text-anchor="end" class="sub">app-log · 最近 1 小时</text>
+
+  <circle cx="49" cy="112" r="9" fill="#c85a1d"/><text x="49" y="116.5" text-anchor="middle" class="step" fill="#fff">2</text>
+  <text x="66" y="117" class="head">语句框</text>
+  <rect x="40" y="130" width="384" height="82" rx="8" fill="#1e2636" stroke="#c85a1d" stroke-width="2"/>
+  <g class="mono" font-size="13.5">
+    <text x="56" y="154" fill="#dfe6f0">level:<tspan fill="#ffb38a">ERROR</tspan></text>
+    <text x="56" y="176" fill="#dfe6f0">| <tspan fill="#8fc4f2">SELECT</tspan> service, <tspan fill="#8fc4f2">COUNT</tspan>(*)</text>
+    <text x="56" y="198" fill="#dfe6f0">&#160;&#160;<tspan fill="#8fc4f2">GROUP BY</tspan> service</text>
+  </g>
+
+  <circle cx="49" cy="240" r="9" fill="#c85a1d"/><text x="49" y="244.500" text-anchor="middle" class="step" fill="#fff">3</text>
+  <text x="66" y="245" class="head">查询结果</text>
+  <g class="mono" font-size="13">
+    <text x="40" y="276">checkout</text><text x="40" y="304">payment</text><text x="40" y="332">gateway</text>
+  </g>
+  <g fill="#7fb3e0">
+    <rect x="118" y="264" width="256" height="16" rx="3"/><rect x="118" y="292" width="141" height="16" rx="3"/><rect x="118" y="320" width="68" height="16" rx="3"/>
+  </g>
+  <g class="mono" font-size="13">
+    <text x="382" y="277">286</text><text x="267" y="305">158</text><text x="194" y="333">76</text>
+  </g>
+
+  <!-- 右：Agent 面板 -->
+  <text x="474" y="84" font-size="15" font-weight="700" fill="#5a3fc4">Agent 面板</text>
+  <rect x="544" y="100" width="176" height="34" rx="10" fill="#fdefe4"/>
+  <text x="632" y="122" text-anchor="middle" font-size="13" fill="#8a3c12">按服务统计 ERROR 数量</text>
+
+  <rect x="474" y="148" width="246" height="170" rx="10" fill="#fff" stroke="#c9bdf3" stroke-width="1.5"/>
+  <text x="488" y="172" class="sub">检索语句 + 分析语句</text>
+  <rect x="486" y="182" width="222" height="78" rx="7" fill="#1e2636"/>
+  <g class="mono" font-size="12">
+    <text x="498" y="204" fill="#dfe6f0">level:<tspan fill="#ffb38a">ERROR</tspan></text>
+    <text x="498" y="225" fill="#dfe6f0">| <tspan fill="#8fc4f2">SELECT</tspan> service, <tspan fill="#8fc4f2">COUNT</tspan>(*)</text>
+    <text x="498" y="246" fill="#dfe6f0">&#160;&#160;<tspan fill="#8fc4f2">GROUP BY</tspan> service</text>
+  </g>
+  <rect x="486" y="272" width="68" height="32" rx="7" fill="#c85a1d"/>
+  <text x="520" y="293" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">执行</text>
+  <circle cx="571" cy="288" r="9" fill="#c85a1d"/><text x="571" y="292.500" text-anchor="middle" class="step" fill="#fff">1</text>
+
+  <!-- 写回 -->
+  <path d="M484 288H454a8 8 0 0 1-8-8V179a8 8 0 0 0-8-8H429" fill="none" stroke="#c85a1d" stroke-width="2.5" marker-end="url(#a)"/>
+
+  <!-- 图例 -->
+  <g font-size="13.500">
+    <text x="24" y="390"><tspan font-weight="700" fill="#b4501a">1</tspan> 用户点击执行</text>
+    <text x="164" y="390"><tspan font-weight="700" fill="#b4501a">2</tspan> 语句写进语句框</text>
+    <text x="318" y="390"><tspan font-weight="700" fill="#b4501a">3</tspan> 页面自动运行查询</text>
+  </g>
+  <text x="736" y="390" text-anchor="end" class="sub">语句和数据均为示例</text>
+</svg>
